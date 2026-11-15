@@ -5,22 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Дуэль · Arrow Escape Reveal</title>
 <meta property="og:title" content="⚔️ Вызов на дуэль в Arrow Escape Reveal">
-<meta property="og:description" content="Пройди ту же доску быстрее друга. Challenge accepted?">
+<meta property="og:description" content="Пройди ту же доску быстрее друга. Can you beat my time?">
 <meta property="og:image" content="https://ms-technical-support.github.io/assets/arrow-escape-icon.png">
-<meta name="apple-itunes-app" content="app-id=6819637011">
+<script>
+  // Safari's app banner: "Open" hands this very challenge to the game.
+  document.write('<meta name="apple-itunes-app" content="app-id=6819637011, app-argument=' +
+    location.href.replace(/"/g, '') + '">');
+</script>
 <link rel="icon" href="../../assets/arrow-escape-icon.png">
 <link rel="stylesheet" href="../../assets/site.css">
 <style>
   .time { font-size: clamp(44px, 14vw, 72px); font-weight: 900; color: var(--gold);
-          text-shadow: 0 3px 0 rgba(0,0,0,.25); margin: 8px 0 4px; }
+          text-shadow: 0 3px 0 rgba(0,0,0,.25); margin: 6px 0 2px; }
+  .level { display: inline-block; background: rgba(0,0,0,.22); border-radius: 99px;
+           padding: 4px 14px; font-weight: 800; }
   .buttons { display: grid; gap: 12px; max-width: 420px; margin: 22px auto 0; }
-  .buttons a { display: block; padding: 16px; border-radius: 18px; font-weight: 800;
-               text-decoration: none; font-size: 18px; }
-  .open { background: #22c55e; color: #fff !important; box-shadow: 0 5px 0 #15803d; }
+  .buttons a, .buttons button { display: block; width: 100%; padding: 16px; border-radius: 18px;
+           font-size: 18px; font-weight: 800; text-decoration: none; border: 0; cursor: pointer; }
   .store { background: #000; color: #fff !important; }
+  .steps { text-align: left; margin: 0; padding-left: 22px; }
+  .steps li { margin: 6px 0; }
   .code { font: 800 26px/1.2 ui-monospace, Menlo, monospace; letter-spacing: 2px;
-          background: var(--card); color: var(--text); border-radius: 14px;
-          padding: 12px 16px; display: inline-block; margin-top: 6px; }
+          border: 2px dashed var(--accent); border-radius: 14px; padding: 10px 14px;
+          display: inline-block; margin: 8px 0; }
+  .copy { background: var(--accent); color: #fff; border: 0; border-radius: 14px;
+          padding: 12px 18px; font-size: 16px; font-weight: 800; cursor: pointer; }
+  .small { font-size: 15px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -29,15 +39,22 @@
   <h1 id="title">Тебе бросили вызов!</h1>
   <p id="beat">Пройди ту же доску быстрее</p>
   <div class="time" id="time"></div>
+  <div class="level" id="level" hidden></div>
   <div class="buttons">
-    <a class="open" id="open" href="arrowescape://open/duel">⚔️ <span id="openLabel">Принять вызов в игре</span></a>
-    <a class="store" href="https://apps.apple.com/app/id6819637011"> <span id="storeLabel">Скачать бесплатно в App Store</span></a>
+    <a class="store" id="store" href="https://apps.apple.com/app/id6819637011"> <span id="storeLabel">Скачать игру бесплатно</span></a>
   </div>
 </header>
 <main class="wrap">
 <section class="card" style="text-align:center">
-  <p id="codeHelp" style="margin-top:0">Если игра не открылась: установи её, нажми «Дуэль» и введи код</p>
-  <div class="code" id="code">—</div>
+  <h2 style="margin-top:0" id="howTitle">Как принять вызов</h2>
+  <ol class="steps" id="steps">
+    <li>Установи или обнови игру Arrow Escape Reveal.</li>
+    <li>Открой «Дуэль» и нажми «Вставить» — код уже скопирован.</li>
+    <li>Нажми «Играть» и пройди доску быстрее!</li>
+  </ol>
+  <div class="code" id="code">—</div><br>
+  <button class="copy" id="copy" type="button">Скопировать код</button>
+  <p class="small" id="hint">Если игра уже стоит, нажми «Открыть» в полоске App Store вверху страницы.</p>
 </section>
 </main>
 <script>
@@ -45,41 +62,62 @@
   var q = new URLSearchParams(location.search);
   var code = (q.get('c') || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
   var name = (q.get('n') || '').slice(0, 16);
-  var en = !/^ru|^uk|^be|^kk|^uz/i.test(navigator.language || '');
+  var en = !/^(ru|uk|be|kk|uz)/i.test(navigator.language || '');
   var A = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
-  function time() {
-    if (code.length !== 10) return '';
-    var bits = 0;
+  var bits = -1;
+  if (code.length === 10) {
+    bits = 0;
     for (var i = 0; i < 10; i++) {
       var v = A.indexOf(code[i]);
-      if (v < 0) return '';
+      if (v < 0) { bits = -1; break; }
       bits = bits * 32 + v;
     }
-    var centis = Math.floor(bits / 1048576) % 4194304;
-    if (!centis) return '';
-    var s = Math.floor(centis / 100), h = centis % 100;
-    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') + '.' + String(h).padStart(2, '0');
   }
-  var t = time();
+  var t = '', level = -1;
+  if (bits >= 0) {
+    var centis = Math.floor(bits / 1048576) % 4194304;
+    level = Math.floor((bits % 1048576) / 262144);
+    if (centis) {
+      var s = Math.floor(centis / 100), h = centis % 100;
+      t = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') + '.' + String(h).padStart(2, '0');
+    }
+  }
+  var pretty = code.length === 10 ? code.slice(0, 4) + '-' + code.slice(4, 8) + '-' + code.slice(8) : '';
   function set(id, text) { document.getElementById(id).textContent = text; }
+  var levels = en ? ['Easy board', 'Medium board', 'Hard board'] : ['Лёгкая доска', 'Средняя доска', 'Сложная доска'];
   if (en) {
     document.documentElement.lang = 'en';
     set('title', name ? name + ' challenges you!' : 'You have been challenged!');
     set('beat', t ? 'Clear the same board faster than' : 'Clear the same board faster');
-    set('openLabel', 'Accept in the game');
-    set('storeLabel', 'Get it free on the App Store');
-    set('codeHelp', "Game didn't open? Install it, tap Duel and enter the code");
+    set('storeLabel', 'Get the game free');
+    set('howTitle', 'How to accept');
+    document.getElementById('steps').innerHTML =
+      '<li>Install or update Arrow Escape Reveal.</li>' +
+      '<li>Open Duel and tap Paste — the code is already copied.</li>' +
+      '<li>Tap Play and beat the time!</li>';
+    set('copy', 'Copy code');
+    set('hint', 'Already have the game? Tap Open in the App Store bar at the top.');
   } else {
     set('title', name ? name + ' бросает тебе вызов!' : 'Тебе бросили вызов!');
     set('beat', t ? 'Пройди ту же доску быстрее, чем' : 'Пройди ту же доску быстрее');
   }
   set('time', t);
-  if (code.length === 10) {
-    set('code', code.slice(0, 4) + '-' + code.slice(4, 8) + '-' + code.slice(8));
-    var p = new URLSearchParams({ c: code });
-    if (name) p.set('n', name);
-    document.getElementById('open').href = 'arrowescape://open/duel?' + p.toString();
+  if (level >= 0 && level < 3) {
+    var el = document.getElementById('level');
+    el.textContent = levels[level];
+    el.hidden = false;
   }
+  if (pretty) set('code', pretty);
+  var message = (en ? 'Arrow Escape duel code: ' : 'Код дуэли Arrow Escape: ') + pretty + ' ' + location.href;
+  function copy() {
+    if (!pretty || !navigator.clipboard) return Promise.resolve(false);
+    return navigator.clipboard.writeText(message).then(function () { return true; }, function () { return false; });
+  }
+  document.getElementById('copy').addEventListener('click', function () {
+    copy().then(function (ok) { if (ok) set('copy', en ? 'Copied ✓' : 'Скопировано ✓'); });
+  });
+  // Going to the store copies the challenge first, so it survives the install.
+  document.getElementById('store').addEventListener('click', function () { copy(); });
 })();
 </script>
 </body>
