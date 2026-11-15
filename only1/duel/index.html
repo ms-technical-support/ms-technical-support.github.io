@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дуэль · Only 1%</title>
+<meta property="og:title" content="⚔️ Вызов на дуэль в Only 1%">
+<meta property="og:description" content="Угадай то же число быстрее друга. Challenge accepted?">
+<meta property="og:image" content="https://ms-technical-support.github.io/assets/only1-icon.png">
+<meta name="apple-itunes-app" content="app-id=6819075077">
+<link rel="icon" href="../../assets/only1-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  .buttons { display: grid; gap: 12px; max-width: 420px; margin: 22px auto 0; }
+  .buttons a { display: block; padding: 16px; border-radius: 18px; font-weight: 800;
+               text-decoration: none; font-size: 18px; }
+  .open { background: #22c55e; color: #fff !important; box-shadow: 0 5px 0 #15803d; }
+  .store { background: #000; color: #fff !important; }
+  .code { font: 800 30px/1.2 ui-monospace, Menlo, monospace; letter-spacing: 4px;
+          background: var(--card); color: var(--text); border-radius: 14px;
+          padding: 12px 18px; display: inline-block; margin-top: 6px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="icon" src="../../assets/only1-icon.png" alt="Only 1%">
+  <h1 id="title">Тебе бросили вызов!</h1>
+  <p id="beat">Угадай то же число быстрее друга</p>
+  <div class="buttons">
+    <a class="open" id="open" href="only1://duel">⚔️ <span id="openLabel">Принять вызов в игре</span></a>
+    <a class="store" href="https://apps.apple.com/app/id6819075077"> <span id="storeLabel">Скачать бесплатно в App Store</span></a>
+  </div>
+</header>
+<main class="wrap">
+<section class="card" style="text-align:center">
+  <p id="codeHelp" style="margin-top:0">Если игра не открылась: установи её, нажми «Дуэль с другом» → «Ввести код»</p>
+  <div class="code" id="code">—</div>
+</section>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var code = (q.get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  var ok = /^[A-HJ-NP-Z2-9]{6}$/.test(code);
+  var lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  function set(id, text) { document.getElementById(id).textContent = text; }
+  var T = {
+    en: ['You have been challenged!', 'Crack the same number faster than your friend', 'Accept in the game',
+         'Get it free on the App Store', "Game didn't open? Install it, tap «Duel with a friend» → «Enter a code»"],
+    es: ['¡Te han retado!', 'Descifra el mismo número antes que tu amigo', 'Aceptar en el juego',
+         'Descárgalo gratis en la App Store', '¿No se abrió el juego? Instálalo y toca «Duelo con un amigo» → «Introducir código»']
+  };
+  var t = lang === 'ru' || lang === 'uk' || lang === 'be' || lang === 'kk' ? null : (T[lang] || T.en);
+  if (t) {
+    document.documentElement.lang = lang === 'es' ? 'es' : 'en';
+    set('title', t[0]); set('beat', t[1]); set('openLabel', t[2]); set('storeLabel', t[3]); set('codeHelp', t[4]);
+  }
+  if (ok) {
+    set('code', code);
+    document.getElementById('open').href = 'only1://duel/' + code;
+  }
+})();
+</script>
+</body>
+</html>
