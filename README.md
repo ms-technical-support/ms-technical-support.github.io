@@ -13,3 +13,6 @@ Contact for every app on this site: ms.technicalsup@outlook.com
 
 Duel challenge pages: /arrow-escape/duel/, /only1/duel/?c=CODE (opens only1://duel/CODE).
 | Deni | /deni/support/ | /deni/privacy/ |
+| Pregnancy with Care | /pregnancy/support/ | /pregnancy/privacy/ (rules: /pregnancy/rules/) |
+
+Pregnancy with Care pages are generated from the app repo: `python3 tool/make_site.py --dev-site <this repo>`. Its contact is pregnancywithcare.app@yahoo.com.
