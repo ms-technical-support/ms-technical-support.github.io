@@ -1,0 +1,36 @@
+# ms.technical.support
+
+> Developer site for a few small iPhone apps. The main one is Pregnancy with Care (Беременность с заботой / Özenli Hamilelik / Qayğı ilə hamiləlik): a calm pregnancy and baby app from trying to conceive to age three, in English, Russian, Turkish and Azerbaijani.
+
+## Pregnancy with Care
+
+Pregnancy week by week, “is this normal or should I call?”, kick counter and contraction timer, a baby feeding and sleep log, medicine and water reminders, choosing a name together and a mode for dads. Short, clear and never scary — checked against NHS, WHO, CDC and paediatric sources.
+
+- App Store: https://apps.apple.com/app/id6826801592
+- Free: Pregnancy week by week and baby month by month; “Normal or call the doctor?” by symptom and urgent warning signs; Your antenatal visits and tests by week, with reminders; Kick counter and contraction timer (5-1-1 rule); Baby log: feeds, sleep and nappies — shared with your partner; Medicine and water reminders, mark a dose right from the notification; Your country’s vaccination schedule; Cycle and ovulation calendar; Baby names, articles with sources, a “True or myth?” game, community; Home Screen and Lock Screen widgets.
+- Premium (monthly or yearly subscription): hCG on a week-by-week chart; A PDF report for your doctor; Blood pressure and bump charts; Your scans on a growth chart; Your pregnancy film; Growth on WHO charts; Full feed and sleep history + paediatrician report; Solids diary; Medicines: history and supply; Your cycle patterns; Kegel: all levels; Name matches with your partner; “Her day” on dad's screen.
+- Safety information (warning signs, when to call a doctor) is always free.
+- Data such as the diary, measurements and photos stays on the phone; the app can be locked with Face ID.
+- Content is checked against NHS, WHO, CDC, ACOG, AAP, NICE, Cleveland Clinic and Mayo Clinic; every week and article lists its sources. Not a substitute for a doctor.
+
+## Pages
+
+- [About the app (English)](https://ms-technical-support.github.io/pregnancy/en/)
+- [О приложении (русский)](https://ms-technical-support.github.io/pregnancy/)
+- [Uygulama hakkında (Türkçe)](https://ms-technical-support.github.io/pregnancy/tr/)
+- [Tətbiq haqqında (Azərbaycanca)](https://ms-technical-support.github.io/pregnancy/az/)
+- [Pregnancy week by week](https://ms-technical-support.github.io/pregnancy/en/weeks/)
+- [Беременность по неделям](https://ms-technical-support.github.io/pregnancy/weeks/)
+- [Baby month by month: sleep, feeding, development](https://ms-technical-support.github.io/pregnancy/en/baby/)
+- [Малыш по месяцам: сон, кормление, развитие](https://ms-technical-support.github.io/pregnancy/baby/)
+- [Articles](https://ms-technical-support.github.io/pregnancy/en/articles/)
+- [Статьи](https://ms-technical-support.github.io/pregnancy/articles/)
+- [Support](https://ms-technical-support.github.io/pregnancy/support/)
+- [Privacy](https://ms-technical-support.github.io/pregnancy/privacy/)
+
+## Other apps
+
+- [Arrow Escape Reveal](https://ms-technical-support.github.io/arrow-escape/support/): arrow puzzle game
+- [Lexigrow](https://ms-technical-support.github.io/lexigrow/support/): learn English words a little every day
+- [Only 1%](https://ms-technical-support.github.io/only1/support/): number code puzzle
+- [Deni](https://ms-technical-support.github.io/deni/support/): first words for little ones in seven languages
